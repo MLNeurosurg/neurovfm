@@ -35,6 +35,14 @@ pip install -e .
 
 [FlashAttention-2 v2.6.3](https://github.com/Dao-AILab/flash-attention) built from source is required for both training and inference (fused dense/MLP and DropAddNorm kernels must be enabled). See the flash-attn README for GPU, CUDA, and PyTorch compatibility.
 
+#### Optional offline encoder environment
+
+The [versioned offline environment](https://github.com/MLNeurosurg/neurovfm/releases/tag/offline-encoder-cu124-v1) supports frozen encoder inference on Linux x86_64. A connected staging host downloads and verifies the pinned wheels, and the GPU node can then install the environment and run inference without network access. The standard installation above remains unchanged.
+
+The environment uses CPython 3.10.14 and PyTorch 2.5.0 with CUDA 12.4. It was tested on an NVIDIA L40S running RHEL 8.10 (glibc 2.28). Each extraction job should use a dedicated, writable `TRITON_CACHE_DIR`.
+
+The [encoder checkpoint](https://huggingface.co/mlinslab/neurovfm-encoder) is gated and distributed separately. For offline inference, `load_encoder` accepts a local directory containing both `config.json` and `pytorch_model.bin`.
+
 ### Pipeline
 
 ```python
