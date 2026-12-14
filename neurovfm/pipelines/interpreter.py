@@ -11,7 +11,7 @@ except ImportError:
 
 
 API_DEFAULT_KWARGS = {
-    "model": "gpt-5-2025-08-07",
+    "model": "gpt-6.2-sol",
     "max_output_tokens": 5120,
     "text": {"verbosity": "low"},
     "reasoning": {"effort": "medium"},
